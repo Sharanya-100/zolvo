@@ -1,0 +1,40 @@
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+
+# Builds
+.next
+out
+dist
+.turbo
+coverage
+
+# Env
+.env
+.env*.local
+!.env.example
+
+# Debug & OS
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+
+# Local tooling / preview outputs
+.taste-skill
+playwright-report
+test-results
+
+# Local reference assets & agent workspace files
+/.agents/
+/skills-lock.json
+/annnimate-starter-pack/
+/FONT/
+/Updated logo kit ZIP/
+/Zolvo logo kit ZIP/
+/zolvo-loader.html
+/MASTER-PROMPT-PAYROLL-FIRST.md

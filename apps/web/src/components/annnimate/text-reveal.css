@@ -1,0 +1,20 @@
+.text_reveal_wrap {
+  width: 100%;
+}
+
+.text_reveal_text {
+  display: block;
+  width: 100%;
+}
+
+.text_reveal_text .split-line {
+  overflow: hidden;
+  display: block;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.text_reveal_text .split-word,
+.text_reveal_text .split-char {
+  display: inline-block;
+}

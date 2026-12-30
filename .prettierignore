@@ -1,0 +1,16 @@
+.next
+node_modules
+dist
+coverage
+.turbo
+pnpm-lock.yaml
+annnimate-starter-pack
+.agents
+Updated logo kit ZIP
+FONT
+Zolvo logo kit ZIP
+zolvo-loader.html
+apps/web/public/brand
+apps/web/public/fonts
+apps/web/src/app/fonts
+*.log

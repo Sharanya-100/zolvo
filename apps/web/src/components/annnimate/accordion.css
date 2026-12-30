@@ -1,0 +1,79 @@
+.accordion_section {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-top: 1px solid var(--border);
+}
+
+.accordion_item {
+  border-bottom: 1px solid var(--border);
+}
+
+.accordion_trigger {
+  display: flex;
+  width: 100%;
+  padding: 1.35rem 0;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  color: var(--fg);
+  transition: color 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .accordion_trigger:hover {
+    color: var(--accent-deep);
+  }
+}
+
+.accordion_trigger[aria-expanded="true"] {
+  color: var(--accent-deep);
+}
+
+.accordion_trigger:focus-visible {
+  outline: 2px solid var(--accent-deep);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.accordion_title {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  margin: 0;
+  color: inherit;
+}
+
+.accordion_icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  color: inherit;
+  transition: transform 280ms var(--ease-out);
+}
+
+.accordion_content {
+  overflow: hidden;
+}
+
+.accordion_text {
+  max-width: 68ch;
+  padding-bottom: 1.35rem;
+  font-size: 0.95rem;
+  color: var(--fg-muted);
+  line-height: 1.65;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion_trigger,
+  .accordion_icon {
+    transition: none;
+  }
+}

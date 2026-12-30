@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 220">
+<defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1F9D66"/><stop offset="1" stop-color="#3ECF8E"/></linearGradient></defs>
+<rect width="560" height="220" fill="#0A0A0A"/>
+<text x="30" y="160" font-family="Google Sans Flex" font-size="120" font-weight="600" fill="#3ECF8E">z</text>
+<path d="M132 92 A38 38 0 1 0 168 92" fill="none" stroke="#3ECF8E" stroke-width="17" stroke-linecap="round"/>
+<path d="M150 104 C139 119 138 134 150 146 C162 134 161 119 150 104Z" fill="url(#g)"/>
+<text x="202" y="160" font-family="Google Sans Flex" font-size="120" font-weight="600" fill="#3ECF8E">lvo</text>
+</svg>
