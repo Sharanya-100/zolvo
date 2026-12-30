@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { Show, UserButton } from "@clerk/nextjs";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import type { ProductSlug } from "@zolvo/payroll-types";
 import BrandLogo from "@/components/BrandLogo";
@@ -209,16 +210,33 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <Link
-            href="/login"
-            className="hidden sm:inline-flex rounded-full px-3.5 py-2 text-sm font-medium text-[var(--fg)] transition-colors duration-150 hover:text-[var(--accent-deep)]"
-          >
-            Log in
-          </Link>
+          <Show when="signed-out">
+            <Link
+              href="/login"
+              className="hidden sm:inline-flex rounded-full px-3.5 py-2 text-sm font-medium text-[var(--fg)] transition-colors duration-150 hover:text-[var(--accent-deep)]"
+            >
+              Log in
+            </Link>
 
-          <Link href="/signup" className="btn-primary !py-2.5 !px-4 !text-sm hidden sm:inline-flex">
-            Start Payroll
-          </Link>
+            <Link
+              href="/signup"
+              className="btn-primary !py-2.5 !px-4 !text-sm hidden sm:inline-flex"
+            >
+              Start Payroll
+            </Link>
+          </Show>
+
+          <Show when="signed-in">
+            <Link
+              href="/dashboard"
+              className="hidden sm:inline-flex rounded-full px-3.5 py-2 text-sm font-medium text-[var(--fg)] transition-colors duration-150 hover:text-[var(--accent-deep)]"
+            >
+              Dashboard
+            </Link>
+            <div className="hidden sm:inline-flex items-center">
+              <UserButton />
+            </div>
+          </Show>
 
           <button
             type="button"
@@ -272,20 +290,35 @@ export default function Navbar() {
           </ul>
 
           <div className="mt-4 flex flex-col gap-2 border-t border-[var(--border)] pt-4">
-            <Link
-              href="/login"
-              onClick={() => setMobileOpen(false)}
-              className="btn-secondary w-full"
-            >
-              Log in
-            </Link>
-            <Link
-              href="/signup"
-              onClick={() => setMobileOpen(false)}
-              className="btn-primary w-full"
-            >
-              Start Payroll
-            </Link>
+            <Show when="signed-out">
+              <Link
+                href="/login"
+                onClick={() => setMobileOpen(false)}
+                className="btn-secondary w-full"
+              >
+                Log in
+              </Link>
+              <Link
+                href="/signup"
+                onClick={() => setMobileOpen(false)}
+                className="btn-primary w-full"
+              >
+                Start Payroll
+              </Link>
+            </Show>
+
+            <Show when="signed-in">
+              <div className="flex items-center justify-between gap-3 px-1">
+                <Link
+                  href="/dashboard"
+                  onClick={() => setMobileOpen(false)}
+                  className="btn-primary flex-1"
+                >
+                  Dashboard
+                </Link>
+                <UserButton />
+              </div>
+            </Show>
           </div>
         </div>
       )}

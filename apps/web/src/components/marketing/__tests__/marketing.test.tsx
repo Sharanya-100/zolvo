@@ -82,6 +82,13 @@ describe("BrandLogo", () => {
 });
 
 describe("Navbar", () => {
+  it("renders signed-out Clerk auth links to /login and /signup", () => {
+    render(<Navbar />);
+
+    expect(screen.getByRole("link", { name: "Log in" })).toHaveAttribute("href", "/login");
+    expect(screen.getByRole("link", { name: "Start Payroll" })).toHaveAttribute("href", "/signup");
+  });
+
   it("opens the Products mega-dropdown and swaps preview on hover", () => {
     render(<Navbar />);
 

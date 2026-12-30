@@ -11,6 +11,8 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@clerk/nextjs": "^7.15.3",
+    "@clerk/ui": "^1.48.0",
     "@gsap/react": "^2.1.2",
     "@zolvo/payroll-types": "workspace:*",
     "clsx": "^2.1.1",
