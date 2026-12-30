@@ -1,3 +1,5 @@
+import { ClerkProvider } from "@clerk/nextjs";
+import { shadcn } from "@clerk/ui/themes";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -83,7 +85,31 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen bg-white text-[#0A0A0A] antialiased">{children}</body>
+      <body className="min-h-screen bg-white text-[#0A0A0A] antialiased">
+        <ClerkProvider
+          signInUrl="/login"
+          signUpUrl="/signup"
+          signInFallbackRedirectUrl="/dashboard"
+          signUpFallbackRedirectUrl="/dashboard"
+          appearance={{
+            theme: shadcn,
+            variables: {
+              colorPrimary: "#3ECF8E",
+              colorPrimaryForeground: "#0A0A0A",
+              colorBackground: "#FFFFFF",
+              colorForeground: "#0A0A0A",
+              colorMutedForeground: "#52525B",
+              colorInput: "#FFFFFF",
+              colorInputForeground: "#0A0A0A",
+              colorBorder: "rgba(10, 10, 10, 0.14)",
+              fontFamily: "var(--font-google-sans), system-ui, sans-serif",
+              borderRadius: "0.75rem",
+            },
+          }}
+        >
+          {children}
+        </ClerkProvider>
+      </body>
     </html>
   );
 }

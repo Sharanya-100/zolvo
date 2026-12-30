@@ -1,6 +1,24 @@
 @import "tailwindcss";
+@import "@clerk/ui/themes/shadcn.css";
 
 :root {
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #3ecf8e;
+  --primary-foreground: #0a0a0a;
+  --secondary: #eff4f1;
+  --secondary-foreground: #0a0a0a;
+  --muted: #f8faf9;
+  --muted-foreground: #52525b;
+  --accent-foreground: #0a0a0a;
+  --destructive: #dc2626;
+  --input: #ffffff;
+  --ring: #158053;
+  --radius: 0.75rem;
   --bg: #ffffff;
   --bg-elevated: #f8faf9;
   --bg-subtle: #eff4f1;
